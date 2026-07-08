@@ -1,0 +1,172 @@
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h3 class="mb-0 text-dark">
+                    Orders
+                </h3>
+
+                <button
+                    class="btn btn-dark"
+                    (click)="toggleForm()">
+
+                    {{ showForm ? 'Close' : 'New Order' }}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <app-order-form
+                *ngIf="showForm"
+                (saved)="refresh()">
+            </app-order-form>
+
+            <div class="row mb-3">
+
+                <div class="col-md-4 ms-auto">
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Search order..."
+                        [(ngModel)]="search"
+                        (input)="searchOrders()">
+
+                </div>
+
+            </div>
+
+            <div
+                *ngIf="loading"
+                class="text-center my-4">
+
+                <div class="spinner-border text-warning"></div>
+
+            </div>
+
+            <table
+                *ngIf="!loading"
+                class="table table-hover table-striped align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Order Number</th>
+
+                        <th>Date</th>
+
+                        <th>Client</th>
+
+                        <th>Status</th>
+
+                        <th>Total HT</th>
+
+                        <th>Total TTC</th>
+
+                        <th width="230">
+
+                            Actions
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let order of filteredOrders">
+
+                        <td>{{order.id}}</td>
+
+                        <td>{{order.number}}</td>
+
+                        <td>{{order.orderDate | date:'dd/MM/yyyy'}}</td>
+
+                        <td>
+
+                            {{order.client?.firstName}}
+                            {{order.client?.lastName}}
+
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge"
+                                [ngClass]="order.status == 1 ? 'bg-success' : 'bg-secondary'">
+
+                                {{order.status == 1 ? 'Validated' : 'Draft'}}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {{order.totalHT | number:'1.2-2'}} DT
+
+                        </td>
+
+                        <td>
+
+                            {{order.totalTTC | number:'1.2-2'}} DT
+
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="btn btn-success btn-sm me-2"
+                                (click)="validate(order.id)">
+
+                                Validate
+
+                            </button>
+
+                            <button
+                                class="btn btn-warning btn-sm me-2">
+
+                                Edit
+
+                            </button>
+
+                            <button
+                                class="btn btn-danger btn-sm"
+                                (click)="delete(order.id)">
+
+                                Delete
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="text-end fw-bold mt-3">
+
+                Total Orders :
+                {{filteredOrders.length}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

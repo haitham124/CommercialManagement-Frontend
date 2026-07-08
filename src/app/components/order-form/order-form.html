@@ -1,0 +1,152 @@
+<div class="card shadow-lg border-0">
+
+    <div class="card-header bg-warning">
+
+        <h4 class="mb-0 text-dark">
+            Create New Order
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- Client -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+
+                Client
+
+            </label>
+
+            <select
+                class="form-select"
+                [(ngModel)]="order.clientId">
+
+                <option [value]="0">
+
+                    Select Client
+
+                </option>
+
+                <option
+                    *ngFor="let client of clients"
+                    [value]="client.id">
+
+                    {{client.firstName}} {{client.lastName}}
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <hr>
+
+        <h5 class="mb-3">
+
+            Products
+
+        </h5>
+
+        <div
+            *ngFor="let line of order.orderLines; let i = index"
+            class="row align-items-end mb-3">
+
+            <div class="col-md-7">
+
+                <label class="form-label">
+
+                    Product
+
+                </label>
+
+                <select
+                    class="form-select"
+                    [(ngModel)]="line.productId">
+
+                    <option [value]="0">
+
+                        Select Product
+
+                    </option>
+
+                    <option
+                        *ngFor="let product of products"
+                        [value]="product.id">
+
+                        {{product.reference}} - {{product.name}}
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+
+                    Quantity
+
+                </label>
+
+                <input
+                    type="number"
+                    min="1"
+                    class="form-control"
+                    [(ngModel)]="line.quantity">
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button
+                    class="btn btn-danger w-100"
+                    (click)="removeLine(i)"
+                    [disabled]="order.orderLines.length==1">
+
+                    Remove
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="mb-4">
+
+            <button
+                class="btn btn-primary"
+                (click)="addLine()">
+
+                + Add Product
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="card-footer text-end">
+
+        <button
+            class="btn btn-secondary me-2"
+            (click)="clear()">
+
+            Clear
+
+        </button>
+
+        <button
+            class="btn btn-success"
+            (click)="save()">
+
+            Save Order
+
+        </button>
+
+    </div>
+
+</div>

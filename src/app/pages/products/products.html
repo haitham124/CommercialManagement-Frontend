@@ -1,0 +1,148 @@
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h3 class="mb-0">
+                    Products
+                </h3>
+
+                <button
+                    class="btn btn-light"
+                   (click)="addProduct()">
+
+                    {{ showForm ? 'Close' : 'Add Product' }}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+@if(showForm){
+
+<app-product-form
+    [productToEdit]="selectedProduct"
+    (saved)="refresh()">
+</app-product-form>
+
+}
+            <div class="row mb-3">
+
+                <div class="col-md-4 ms-auto">
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Search product..."
+                        [(ngModel)]="search"
+                        (input)="searchProducts()">
+
+                </div>
+
+            </div>
+
+            <div
+                *ngIf="loading"
+                class="text-center my-4">
+
+                <div class="spinner-border text-success"></div>
+
+            </div>
+
+            <table
+                *ngIf="!loading"
+                class="table table-hover table-striped align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Reference</th>
+
+                        <th>Name</th>
+
+                        <th>Description</th>
+
+                        <th>Price HT</th>
+
+                        <th>Stock</th>
+
+                        <th width="170">
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let product of filteredProducts">
+
+                        <td>{{product.id}}</td>
+
+                        <td>{{product.reference}}</td>
+
+                        <td>{{product.name}}</td>
+
+                        <td>{{product.description}}</td>
+
+                        <td>{{product.priceHT | number:'1.2-2'}} DT</td>
+
+                        <td>
+
+                            <span
+                                class="badge"
+                                [ngClass]="product.stock > 0 ? 'bg-success' : 'bg-danger'">
+
+                                {{product.stock}}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <button
+    class="btn btn-warning btn-sm me-2"
+    (click)="edit(product)">
+
+    Edit
+
+</button>
+
+                            <button
+                                class="btn btn-danger btn-sm"
+                                (click)="delete(product.id)">
+
+                                Delete
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="text-end fw-bold mt-3">
+
+                Total Products :
+                {{filteredProducts.length}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

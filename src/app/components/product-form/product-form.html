@@ -1,0 +1,111 @@
+<div class="card shadow-lg border-0">
+
+    <div class="card-header bg-success text-white">
+
+        <h4 class="mb-0">
+            Add New Product
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Reference
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="product.reference"
+                    placeholder="PR001">
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Product Name
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="product.name"
+                    placeholder="Laptop">
+
+            </div>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Description
+            </label>
+
+            <textarea
+                rows="3"
+                class="form-control"
+                [(ngModel)]="product.description"
+                placeholder="Product description"></textarea>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Price HT
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="product.priceHT">
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Stock
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="product.stock">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-footer text-end">
+
+        <button
+            class="btn btn-secondary me-2"
+            (click)="clear()">
+
+            Clear
+
+        </button>
+
+        <button
+            class="btn btn-success"
+            (click)="save()">
+
+            Save Product
+
+        </button>
+
+    </div>
+
+</div>

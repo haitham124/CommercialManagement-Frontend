@@ -1,0 +1,61 @@
+.card{
+
+    border:none;
+
+    border-radius:12px;
+
+}
+
+.card-header{
+
+    border-radius:12px 12px 0 0;
+
+    padding:18px 25px;
+
+}
+
+.table{
+
+    margin-top:15px;
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+}
+
+.btn{
+
+    border-radius:8px;
+
+    min-width:85px;
+
+}
+
+.form-control{
+
+    border-radius:8px;
+
+}
+
+.card{
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+
+}
+
+.badge{
+
+    font-size:.9rem;
+
+    padding:8px 12px;
+
+}
